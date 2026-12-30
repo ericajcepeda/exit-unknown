@@ -27,13 +27,13 @@ const tally: ModuleFactory = (rng, reward) => {
   return {
     things: [
       { id: 'plaque', name: 'Engraved plaque', prop: 'stand', description: 'A brass plaque on a slender stand.',
-        clue: clue('plaque', "The steward's inventory", `"Count what the house displays, and count it in this order: ${order.join(', ')}."`, { kind: 'counts', order, counts }) },
+        clue: clue('plaque', "The steward's inventory", `"Count only what stands upon the gilded shelves, and count it in this order: ${order.join(', ')}."`, { kind: 'counts', order, counts }) },
       { id: 'cabinet', name: "Steward's cabinet", prop: 'cabinet', description: 'A tall cabinet with a four-wheel number lock.',
         lock: { kind: 'digits', answer }, lockPrompt: 'Four brass number wheels.', needsClues: ['plaque'], gives: reward,
         openedText: 'The cabinet doors swing wide.' },
     ],
     puzzles: [{ id: 'tally', thingId: 'cabinet', title: "The steward's cabinet", hints: hints(
-      'The house likes to show off its collection. Look up, on every wall.',
+      'The house likes to show off its collection. Look at the gilded shelf on every wall.',
       'The engraved plaque tells you what to count, and in which order.',
       `Count the ${order.join(', ')} across all four walls. Each total is one wheel.`,
       `The code is ${answer}.`) }],

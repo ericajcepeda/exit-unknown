@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { sfx } from '../audio/audio';
 import { availablePuzzles, hintsUsed, HINT_LIMIT, isCorrect, type Action, type GameState } from '../engine/game';
 import type { Scenario, Thing } from '../engine/types';
@@ -7,6 +7,8 @@ import { MusicBox, TornLetter } from './Clues';
 import { LockPanel } from './Locks';
 import { Modal } from './Modal';
 import { Room, wallName } from './Room';
+
+const Scene3D = lazy(() => import('./Scene3D'));
 
 export const clock = (ms: number) => {
   const s = Math.max(0, Math.floor(ms / 1000));
@@ -21,6 +23,8 @@ export function Play({ scenario, game, prefs, dispatch, onQuit, onSettings }:
   const [panel, setPanel] = useState<Panel>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const paused = panel?.kind === 'pause';
+  const [no3d, setNo3d] = useState(false);
+  const simple = prefs.simpleGraphics || no3d;
   const { timer, limitMinutes } = game.settings;
 
   useEffect(() => {
@@ -45,6 +49,7 @@ export function Play({ scenario, game, prefs, dispatch, onQuit, onSettings }:
     return () => window.removeEventListener('keydown', onKey);
   }, [panel, dispatch]);
 
+  const opened3d = [...game.opened, ...game.collected];
   const held = selected && game.inventory.includes(selected) ? selected : null;
   const examine = (t: Thing) => {
     sfx.click();
@@ -91,7 +96,13 @@ export function Play({ scenario, game, prefs, dispatch, onQuit, onSettings }:
 
       <div className="stage">
         <button className="turn" aria-label="Turn left" onClick={() => dispatch({ type: 'turn', by: -1 })}>‹</button>
-        <div className="view">{!paused && <Room scenario={scenario} wall={game.wall} opened={game.opened} highlight={prefs.highlight} onSelect={examine} />}</div>
+        <div className={`view${paused ? ' hidden' : ''}`}>
+          {simple ? <Room scenario={scenario} wall={game.wall} opened={game.opened} highlight={prefs.highlight} onSelect={examine} /> : (
+            <Suspense fallback={<p className="loading">Lighting the candles…</p>}>
+              <Scene3D scenario={scenario} wall={game.wall} opened={opened3d} highlight={prefs.highlight} calm={prefs.reducedMotion} onSelect={examine} onFail={() => setNo3d(true)} />
+            </Suspense>
+          )}
+        </div>
         <button className="turn" aria-label="Turn right" onClick={() => dispatch({ type: 'turn', by: 1 })}>›</button>
       </div>
 

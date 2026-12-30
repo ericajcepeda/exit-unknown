@@ -6,8 +6,8 @@ const PREF_KEY = 'exit-unknown:prefs';
 export const SAVE_VERSION = 1;
 
 export interface Save { saveVersion: number; generatorVersion: number; seed: string; state: GameState; savedAt: number }
-export interface Prefs { volume: number; ambience: boolean; reducedMotion: boolean; highlight: boolean; largeText: boolean }
-export const DEFAULT_PREFS: Prefs = { volume: 0.6, ambience: true, reducedMotion: false, highlight: false, largeText: false };
+export interface Prefs { volume: number; ambience: boolean; reducedMotion: boolean; highlight: boolean; largeText: boolean; simpleGraphics: boolean }
+export const DEFAULT_PREFS: Prefs = { volume: 0.6, ambience: true, reducedMotion: false, highlight: false, largeText: false, simpleGraphics: false };
 
 // Storage can be unavailable or full; the game must keep working either way.
 const read = (key: string): unknown => { try { return JSON.parse(localStorage.getItem(key) ?? 'null'); } catch { return null; } };

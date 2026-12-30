@@ -2,7 +2,8 @@
 
 ## Choices
 - **React, TypeScript, Vite:** static output for GitHub Pages, strong typing.
-- **SVG room views for Phase 1:** crisp on any screen, keyboard accessible, no asset pipeline. React Three Fiber arrives in Phase 4 as another renderer of the same `Scenario` and `GameState`.
+- **Three.js room (`src/ui/three`):** textures, models and portraits are generated in code, with shadows and bloom. Loaded on demand. HTML buttons over each object serve keyboard and screen reader users.
+- **SVG fallback (`src/ui/Room.tsx`):** used when WebGL is unavailable or Simple graphics is on.
 - **Pure engine:** generation and rules have no DOM dependency, so they can be tested in bulk and reused for multiplayer.
 
 ## Folders
@@ -33,7 +34,7 @@ Limit: theme dependencies are still written inside modules. A generic graph gene
 Clients share `seed` and `generatorVersion` and generate identical scenarios; Firebase Realtime Database holds only shared state. Item pickup and lock opening use transactions. Elapsed time derives from a server timestamp. Presence uses `onDisconnect`; the oldest connected player becomes host. Player positions are throttled and separate from puzzle state. Client-side answers are visible to a determined cheater, so competitive modes need server checks or accept that limit.
 
 ## Assets and performance
-Vector art and synthesised audio keep the build around 90 KB gzipped. Future GLB models: Draco or Meshopt compression, lazy loading per theme, a low-graphics fallback to these SVG views.
+Generated art and synthesised audio mean no asset downloads; the build is about 90 KB gzipped plus about 160 KB for the 3D view. Future GLB models: Draco or Meshopt compression, lazy loading per theme, a low-graphics fallback to these SVG views.
 
 ## Known risks
 - The scope is very large; each phase should be finished and played before the next.
