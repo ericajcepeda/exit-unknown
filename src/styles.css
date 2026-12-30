@@ -98,3 +98,5 @@ blockquote.uv { background: #1c0b38; color: #d7b8ff; text-shadow: 0 0 8px #a46bf
 @media (hover: none) { .scene .hotspot { opacity: .9; pointer-events: auto; font-size: .7rem; padding: .2rem .4rem; } }
 .loading { margin: auto; color: var(--gold); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.zoom { position: absolute; right: .6rem; bottom: .6rem; z-index: 2; display: flex; flex-direction: column; gap: .35rem; }
+.zoom button { width: 44px; height: 44px; padding: 0; font-size: 1.35rem; background: rgb(12 8 6 / .8); }

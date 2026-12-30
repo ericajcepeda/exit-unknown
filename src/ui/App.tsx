@@ -82,7 +82,7 @@ export default function App() {
         <Modal title="How to play" onClose={() => setOverlay(null)}>
           <ul>
             <li>Turn with the side arrows or your arrow keys. The room has four walls.</li>
-            <li>Drag to look around and scroll to zoom.</li>
+            <li>Drag to look around. Zoom with the + and − buttons, a pinch, the scroll wheel or the + and − keys.</li>
             <li>Select any object to examine it. Clues are kept in your notebook.</li>
             <li>Select an inventory item to hold it, then examine an object to use it there.</li>
             <li>To combine two items, select one and then the other.</li>

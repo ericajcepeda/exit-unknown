@@ -205,7 +205,7 @@ export class GalleryScene {
     // Turn the short way round.
     this.targetYaw += Math.atan2(Math.sin(next - this.targetYaw), Math.cos(next - this.targetYaw));
     if (instant || this.calm) this.yaw = this.targetYaw;
-    this.look = { x: 0, y: 0 };
+    this.resetView();
   }
 
   setOpened(opened: string[]) {
@@ -227,10 +227,12 @@ export class GalleryScene {
   }
 
   pan(dx: number, dy: number) {
-    this.look.x = THREE.MathUtils.clamp(this.look.x + dx * 0.004, -0.55, 0.55);
-    this.look.y = THREE.MathUtils.clamp(this.look.y + dy * 0.004, -0.25, 0.3);
+    // Slower when zoomed in, so small details stay easy to frame.
+    this.look.x = THREE.MathUtils.clamp(this.look.x + (dx * 0.004) / this.zoom, -0.6, 0.6);
+    this.look.y = THREE.MathUtils.clamp(this.look.y + (dy * 0.004) / this.zoom, -0.25, 0.3);
   }
-  zoomBy(by: number) { this.zoom = THREE.MathUtils.clamp(this.zoom + by, 1, 2.4); }
+  zoomBy(factor: number) { this.zoom = THREE.MathUtils.clamp(this.zoom * factor, 1, 3.5); }
+  resetView() { this.zoom = 1; this.look = { x: 0, y: 0 }; }
 
   pick(clientX: number, clientY: number): string | null {
     const rect = this.renderer.domElement.getBoundingClientRect();
