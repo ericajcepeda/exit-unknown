@@ -19,7 +19,7 @@
 - [x] Timer modes and four-level hints
 - [x] Autosave and continue
 - [x] GitHub Pages workflow written
-- [ ] Deployed and verified on Pages
+- [x] Deployed and verified on Pages
 - [ ] Playtested by people against the 10 to 20 minute target
 - [ ] Screen reader pass
 
